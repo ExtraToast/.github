@@ -1,0 +1,17 @@
+name: Add to Planboard
+
+# Per-repo caller. Wires the triggers and delegates the logic to the org
+# reusable workflow in ExtraToast/.github. Copy this into a repo's
+# .github/workflows/ (or pick it from Actions → New workflow).
+
+on:
+  issues:
+    types: [opened, reopened, transferred]
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+jobs:
+  add:
+    # Pinned by commit SHA for supply-chain hygiene; Renovate proposes bumps.
+    uses: ExtraToast/.github/.github/workflows/add-to-project.yml@1b3cd42d5793e72c8cdcaa49a210ab3202031b4b
+    secrets: inherit  # passes PLANBOARD_APP_* without naming them per repo

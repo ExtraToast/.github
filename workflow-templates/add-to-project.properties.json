@@ -1,0 +1,7 @@
+{
+  "name": "Add to Planboard",
+  "description": "Auto-add new issues and PRs to the ExtraToast Planboard project.",
+  "iconName": "octicon project",
+  "categories": ["Automation"],
+  "filePatterns": []
+}
